@@ -255,6 +255,11 @@ if(ms){const h=(a,f)=>{try{ms.setActionHandler(a,f)}catch(e){}};
   h("seekbackward",e=>{au.currentTime=Math.max(0,au.currentTime-(e&&e.seekOffset||10));pos()});}
 
 /* Warm the next song only after the current one is buffered */
+/* If a background download failed (no signal), keep retrying until the next songs are in memory */
+let lastTry=0;
+const topUp=()=>{if(cur<0)return;for(let n=cur;n<=Math.min(cur+2,T.length-1);n++){if(!mem.has(n)){getAhead();return}}};
+au.addEventListener("timeupdate",()=>{const now=Date.now();if(now-lastTry>6000){lastTry=now;topUp()}});
+addEventListener("online",topUp);
 /* Get the first songs ready the moment the page opens */
 fetchSong(0).then(()=>fetchSong(1));
 
