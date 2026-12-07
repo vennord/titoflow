@@ -197,7 +197,7 @@ h1,h2,p,figure{margin:0}.wrap{position:relative;z-index:1;width:min(1260px,92vw)
  </div>
 </div>
 
-<audio id="au" preload="metadata" playsinline></audio>
+<audio id="au" preload="auto" playsinline></audio>
 <script>
 {
 const T=[["lmk","01-lmk.mp3",137],["zero sentimientos","02-zero-sentimientos.mp3",145],["ahora le da","03-ahora-le-da.mp3",125],["saküra","04-sakura.mp3",170],["ibiza","05-ibiza.mp3",179],["dreamland","06-dreamland.mp3",145],["lo que pase","07-lo-que-pase.mp3",167],["borracho","08-borracho.mp3",145],["tarde","09-tarde.mp3",179]];
@@ -225,7 +225,18 @@ const pos=()=>{if(!ms||!ms.setPositionState)return;const d=au.duration;if(!isFin
 const play=()=>{const p=au.play();if(p&&p.catch)p.catch(()=>{})};
 
 /* One audio element for the whole session so the car keeps one stream */
-const load=(i,auto=true)=>{cur=i;retry=0;au.src=T[i][1];au.load();meta(i);if(auto)play();ui()};
+/* Smooth playback: each song is downloaded whole into the phone's memory before it plays,
+   so a weak signal, a tunnel or a cell handoff can't cut it out mid-song. The next two
+   songs download in the background while the current one plays, so the switch is instant.
+   If a song isn't in memory yet when tapped, it streams right away instead of making you wait. */
+const mem=new Map();
+const fetchSong=i=>{if(i<0||i>=T.length)return Promise.resolve(null);let c=mem.get(i);if(c)return c.p;c={url:null};
+  c.p=fetch(T[i][1]).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>c.url=URL.createObjectURL(b)).catch(()=>{mem.delete(i);return null});mem.set(i,c);return c.p};
+const srcFor=i=>{const c=mem.get(i);return c&&c.url?c.url:T[i][1]};
+const tidy=()=>{for(const[k,c]of mem)if((k<cur||k>cur+2)&&k!==0&&c.url){URL.revokeObjectURL(c.url);mem.delete(k)}};
+let ahead=Promise.resolve();
+const getAhead=()=>{const from=cur;ahead=ahead.then(()=>fetchSong(from)).then(()=>fetchSong(from+1)).then(()=>fetchSong(from+2)).catch(()=>{})};
+const load=(i,auto=true)=>{cur=i;retry=0;au.src=srcFor(i);au.load();meta(i);if(auto)play();ui();tidy();getAhead()};
 const go=i=>{if(i===cur){au.paused?play():au.pause();return}load(i)};
 const next=()=>{if(cur<T.length-1)load(cur+1);else{au.pause();au.currentTime=0;cur=-1;ui();if(ms)ms.playbackState="none"}};
 const prev=()=>{if(cur<0)return load(0);if(au.currentTime>3||cur===0){au.currentTime=0;pos()}else load(cur-1)};
@@ -241,9 +252,8 @@ if(ms){const h=(a,f)=>{try{ms.setActionHandler(a,f)}catch(e){}};
   h("seekbackward",e=>{au.currentTime=Math.max(0,au.currentTime-(e&&e.seekOffset||10));pos()});}
 
 /* Warm the next song only after the current one is buffered */
-let warmed=-1;
-const warm=()=>{const n=cur+1;if(n>=T.length||warmed===n)return;warmed=n;fetch(T[n][1]).then(r=>r.blob()).catch(()=>{warmed=-1})};
-au.addEventListener("canplaythrough",warm);
+/* Get the first songs ready the moment the page opens */
+fetchSong(0).then(()=>fetchSong(1));
 
 au.addEventListener("loadedmetadata",pos);au.addEventListener("durationchange",pos);au.addEventListener("seeked",pos);au.addEventListener("ratechange",pos);
 au.addEventListener("playing",()=>{retry=0;if(ms)ms.playbackState="playing";pos();ui()});
@@ -252,8 +262,8 @@ au.addEventListener("pause",()=>{if(ms)ms.playbackState="paused";pos();ui()});
 au.addEventListener("ended",next);
 
 /* Recover from a dropped connection instead of going silent */
-const resume=(i,t)=>{au.src=T[i][1];au.load();const s=()=>{au.removeEventListener("loadedmetadata",s);try{au.currentTime=t}catch(e){}play()};au.addEventListener("loadedmetadata",s)};
-au.addEventListener("error",()=>{if(cur<0||retry>=3)return;retry++;const t=au.currentTime||0,i=cur;setTimeout(()=>{if(cur===i)resume(i,t)},800*retry)});
+const resume=(i,t)=>{au.src=srcFor(i);au.load();const s=()=>{au.removeEventListener("loadedmetadata",s);try{au.currentTime=t}catch(e){}play()};au.addEventListener("loadedmetadata",s)};
+au.addEventListener("error",()=>{if(cur<0||retry>=3)return;retry++;{const c=mem.get(cur);if(c&&c.url&&au.src===c.url){URL.revokeObjectURL(c.url);mem.delete(cur)}}const t=au.currentTime||0,i=cur;setTimeout(()=>{if(cur===i)resume(i,t)},800*retry)});
 let stallT;au.addEventListener("waiting",()=>{clearTimeout(stallT);const i=cur,t=au.currentTime;stallT=setTimeout(()=>{if(cur===i&&!au.paused&&Math.abs(au.currentTime-t)<.1&&au.readyState<3)resume(i,t)},8000)});
 au.addEventListener("playing",()=>clearTimeout(stallT));
 
