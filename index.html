@@ -103,7 +103,72 @@ h1,h2,p,figure{margin:0}.wrap{position:relative;z-index:1;width:min(1260px,92vw)
  <p class="status">Son demos: estamos terminando producción y grabación, y <strong>Eddie Ortega va a mezclar y masterizar el álbum.</strong> Ha hecho mezclas inmersivas en <i>X 100PRE</i> y <i>EL ÚLTIMO TOUR DEL MUNDO</i> de Bad Bunny, y ha trabajado con Drake, J Balvin, Nicky Jam, Manuel Turizo, Anuel AA, Eladio Carrión y Dei V.</p>
  <div class="track-list" id="list"></div>
  <p class="reply">Si alguna te pega, dime cuál y te mando todo lo que necesites.<span class="mono">— Roberto</span></p>
- <div class="brand"><p>¿Quieres ver la dirección visual? El brand book tiene todo el look del álbum.</p><a class="mono" href="https://yocaptainjoe.github.io/venno-brand-book/#intro" target="_blank" rel="noopener">Ver brand book <span aria-hidden="true">↗</span></a></div>
+<style>
+.story{padding:8px 0 10px;border-top:1px solid var(--line)}
+.story h2{font:400 clamp(2rem,4vw,3.6rem)/1 Georgia,serif;letter-spacing:-.055em;margin:22px 0 0}
+.lede{font:400 clamp(1.4rem,2.6vw,2.3rem)/1.15 Georgia,serif;letter-spacing:-.03em;max-width:30ch;margin:18px 0 0}
+.s-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,60px);align-items:start;margin-top:28px}
+.s-text p{color:var(--muted);font-size:clamp(15px,1.3vw,17px);margin:0 0 14px;max-width:58ch}.s-text p strong{color:var(--ink)}
+.shot{margin:0}.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#ffffff08}
+.shot figcaption{padding:8px 0;color:var(--muted);font:700 10px/1.3 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.11em}
+.wide{margin-top:34px}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,40px);margin-top:34px}
+.side{border-top:2px solid var(--c);padding-top:16px}
+.side h3{font:400 clamp(2.2rem,4vw,3.4rem)/.9 Artico,Arial,sans-serif;letter-spacing:-.07em;text-transform:lowercase;margin:8px 0 10px;color:var(--c)}
+.side>p{color:var(--muted);font-size:15px;margin:0 0 14px;max-width:48ch}
+.side .songs{color:var(--ink);font-size:14px}
+.side .songs b{color:var(--c);font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.11em;text-transform:uppercase;margin-right:6px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.sw{display:flex;margin:14px 0 0;height:22px;border:1px solid var(--line)}.sw i{flex:1}
+.look{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,4vw,60px);align-items:center;margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.look h3{font:400 clamp(1.6rem,3vw,2.6rem)/1.05 Georgia,serif;letter-spacing:-.04em;margin:8px 0 14px}
+.look p{color:var(--muted);font-size:15px;margin:0 0 12px;max-width:52ch}
+@media(max-width:720px){.s-grid,.sides,.look{grid-template-columns:1fr}.look .shot{order:-1}.duo{gap:6px}}
+</style>
+<section class="story" id="historia" aria-labelledby="historia-h">
+ <p class="mono tag" style="margin-top:22px">La historia</p>
+ <h2 id="historia-h">Hoy se bebe, mañana vemo.</h2>
+ <p class="lede">Disfrazar la tristeza de libertad, para terminar frente a la misma verdad: lo que perdiste no se olvida.</p>
+ <div class="s-grid">
+  <div class="s-text">
+   <p>El álbum es sobre un primer amor que duró más de lo que nadie esperaba. <strong>Estabas seguro de que era tu persona.</strong> Después vinieron los cambios, otro ambiente, otra gente, y la otra persona siguió como si nada. Tan rápido que parecía venganza, y no lo era.</p>
+   <p>Esos momentos todavía están vivos para ti, pero para ella parece que nunca pasaron. Y eso te hace preguntarte si lo que sentiste fue real, y cuánto vales tú.</p>
+   <p>Por eso los ritmos van arriba y las letras van para abajo. <strong>Hoy se bebe para no pensar; mañana vemo.</strong> Pero la meta no es odiar lo que pasó. Es entender que esos recuerdos te hicieron quien eres, y alegrarte de haberlo vivido. No todo el mundo tiene algo así, aunque sea con alguien que terminó siendo un extraño.</p>
+  </div>
+  <figure class="shot"><img src="img/portada.jpg" alt="Portada en proceso: un bote en el mar picado frente a las luces de la ciudad" width="1600" height="1079" loading="lazy"><figcaption>La portada / render en proceso</figcaption></figure>
+ </div>
+ <figure class="shot wide"><img src="img/cuarto.jpg" alt="VENNO sentado en un cuarto de madera frente al mar al atardecer" width="1600" height="893" loading="lazy"><figcaption>Un lugar donde te quedas atrapado en el momento perfecto</figcaption></figure>
+
+ <div class="sides">
+  <div class="side" style="--c:#e3a3a0">
+   <p class="mono" style="color:var(--c)">Lado A / De día</p>
+   <h3>Casa de Campo</h3>
+   <p>Un lugar hecho para soltar. Ese día raro en que el cielo tiene un color que casi nunca ves. El momento perfecto, y tú atrapado ahí.</p>
+   <p class="songs"><b>Aquí</b>ahora le da · ibiza · saküra · lo que pase</p>
+   <div class="duo"><figure class="shot"><img src="img/a-concha.jpg" alt="Gente reunida bajo una concha escultural junto al mar" width="1600" height="893" loading="lazy"></figure><figure class="shot"><img src="img/a-edificio.jpg" alt="Un edificio bajo amarillo pálido bajo un cielo rosado" width="1600" height="893" loading="lazy"></figure></div>
+   <div class="sw" aria-label="Colores del lado A"><i style="background:#CA7C7F"></i><i style="background:#D2B8A6"></i><i style="background:#D5CEE4"></i><i style="background:#4F4D5E"></i><i style="background:#A38F7D"></i></div>
+  </div>
+  <div class="side" style="--c:#8fb7c4">
+   <p class="mono" style="color:var(--c)">Lado B / De noche</p>
+   <h3>Boca Chica</h3>
+   <p>Cuando cambia la luz. Moteles, piscinas, cuartos de azulejo y luz de colores. Ya no es el momento: es el recuerdo que no te suelta.</p>
+   <p class="songs"><b>Aquí</b>dreamland · zero sentimientos · tarde · lmk · borracho</p>
+   <div class="duo"><figure class="shot"><img src="img/b-orilla.jpg" alt="La orilla de Boca Chica de noche bajo la luna" width="1600" height="893" loading="lazy"></figure><figure class="shot"><img src="img/b-cuarto-rosa.jpg" alt="Un cuarto rosado con un carro afuera de la ventana" width="1376" height="768" loading="lazy"></figure></div>
+   <div class="sw" aria-label="Colores del lado B"><i style="background:#071B2A"></i><i style="background:#492D4E"></i><i style="background:#24444F"></i><i style="background:#557556"></i><i style="background:#E8D2AE"></i></div>
+  </div>
+ </div>
+
+ <div class="look">
+  <div>
+   <p class="mono tag">La estética</p>
+   <h3>Cosas normales en lugares inesperados.</h3>
+   <p>Todo el mundo del álbum está dibujado al estilo del anime de los 90: los personajes, los cuartos, la playa, una isla que conecta cada lugar del disco. Queremos que la imagen te haga parar y sentir algo, casi como un lugar que ya conoces pero no sabes de dónde.</p>
+   <p>Las fotos se hacen con una Nikon Coolpix vieja para que se vean como recuerdo, no como campaña. Ropa ancha, prendas con personalidad, gorra para atrás.</p>
+  </div>
+  <div class="duo" style="margin:0"><figure class="shot"><img src="img/b-azulejo.jpg" alt="Un cuarto de azulejo verde con una ventana al mar al atardecer" width="1376" height="768" loading="lazy"></figure><figure class="shot"><img src="img/b-cancha.jpg" alt="Una cancha iluminada bajo un cielo morado" width="1376" height="768" loading="lazy"></figure></div>
+ </div>
+</section>
+ <div class="brand"><p>¿Quieres ver más? El brand book tiene el mundo completo del álbum.</p><a class="mono" href="https://yocaptainjoe.github.io/venno-brand-book/#intro" target="_blank" rel="noopener">Ver brand book <span aria-hidden="true">↗</span></a></div>
 </section>
 </main>
 
