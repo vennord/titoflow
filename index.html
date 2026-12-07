@@ -42,7 +42,7 @@ h1,h2,p,figure{margin:0}.wrap{position:relative;z-index:1;width:min(1260px,92vw)
 .mast svg{display:block;width:101px;height:auto}.mast p{text-align:right}
 @media(max-width:720px){.mast{padding:16px 0;padding-top:calc(16px + env(safe-area-inset-top))}.mast svg{width:82px}.mast p{font-size:9px}}
 </style>
-<header class="wrap mast"><a href="#" aria-label="VENNO"><svg aria-label="VENNO" role="img" viewBox="42 5 3578 734" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor" transform="translate(0 720) scale(1 -1)"><path d="M42 696V0H370L698 696H659L370 110L81 696Z"/><path d="M120 696H627V520H302V432H572V265H302V176H627V0H120Z" transform="translate(740 0)"/><path d="M99 1V697H138L624 224V697H661V1Z" transform="translate(1480 0)"/><path d="M99 1V697H138L624 224V697H661V1Z" transform="translate(2220 0)"/><path d="M370 715Q449 715 515.5 676Q582 637 621 570Q660 503 660 425V271Q660 193 621 126Q582 59 515.5 20Q449 -19 370 -19Q291 -19 224.5 20Q158 59 119 126Q80 193 80 271V425Q80 503 119 570Q158 637 224.5 676Q291 715 370 715ZM370 155Q417 155 447 189Q477 223 477 271V426Q477 475 447 508Q417 541 370 541Q322 541 292 508Q262 475 262 426V271Q262 223 292 189Q322 155 370 155Z" transform="translate(2960 0)"/></g></svg></a><p class="mono">Hoy Se Bebe, Mañana Vemo<br><span class="tag">Escucha privada</span></p></header>
+<header class="wrap mast"><a href="#" aria-label="VENNO"><svg aria-label="VENNO" role="img" viewBox="42 5 3578 734" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor" transform="translate(0 720) scale(1 -1)"><path d="M42 696V0H370L698 696H659L370 110L81 696Z"/><path d="M120 696H627V520H302V432H572V265H302V176H627V0H120Z" transform="translate(740 0)"/><path d="M99 1V697H138L624 224V697H661V1Z" transform="translate(1480 0)"/><path d="M99 1V697H138L624 224V697H661V1Z" transform="translate(2220 0)"/><path d="M370 715Q449 715 515.5 676Q582 637 621 570Q660 503 660 425V271Q660 193 621 126Q582 59 515.5 20Q449 -19 370 -19Q291 -19 224.5 20Q158 59 119 126Q80 193 80 271V425Q80 503 119 570Q158 637 224.5 676Q291 715 370 715ZM370 155Q417 155 447 189Q477 223 477 271V426Q477 475 447 508Q417 541 370 541Q322 541 292 508Q262 475 262 426V271Q262 223 292 189Q322 155 370 155Z" transform="translate(2960 0)"/></g></svg></a><p class="mono">Hoy Se Bebe, Mañana Vemo<br><span class="tag">Demos · Escucha privada</span></p></header>
 
 <main class="wrap">
 <style>
@@ -50,6 +50,8 @@ h1,h2,p,figure{margin:0}.wrap{position:relative;z-index:1;width:min(1260px,92vw)
 .hero h1{font:400 clamp(3.6rem,7vw,7.7rem)/.88 Artico,Arial,sans-serif;letter-spacing:-.08em;text-transform:lowercase;margin:12px 0 17px;overflow-wrap:anywhere}
 .hero .note{font-size:clamp(17px,1.6vw,21px);max-width:42ch}
 .concept{color:var(--muted);font-size:14px;margin:14px 0 21px;max-width:53ch}
+.demo-note{border-left:2px solid var(--accent);padding:4px 0 4px 12px;margin:0 0 20px;font-size:14px;color:var(--ink);max-width:56ch}.demo-note b{color:var(--accent)}
+.chip{display:inline-block;margin-left:8px;padding:2px 6px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font:700 9px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;vertical-align:middle}
 .button{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:#161620;background:var(--accent);border:1px solid var(--accent);padding:12px 16px}
 .button:hover{background:var(--ink);border-color:var(--ink)}
 .art{position:relative;min-width:0}
@@ -70,9 +72,10 @@ h1,h2,p,figure{margin:0}.wrap{position:relative;z-index:1;width:min(1260px,92vw)
   <h1 id="artist">Tito Flow</h1>
   <p class="note">Tito, te armé esta página para que escuches lo que viene. Son nueve canciones del álbum que estoy terminando: ritmos arriba, letras más oscuras. Si tuviera que describirlo en una palabra, sería contraste. Empieza de día en Casa de Campo y termina de noche en Boca Chica.</p>
   <p class="concept">Las puse en el orden en que quiero que las escuches. Dale play a la primera y corre sola hasta el final, también desde el carro.</p>
-  <a href="#listen" class="button">Escuchar <span aria-hidden="true">↓</span></a>
+  <p class="demo-note"><b>Son demos.</b> Todavía les faltan los toques finales: mezcla, master y detalles de producción. Lo que vas a escuchar es la idea y la dirección, no la versión final.</p>
+  <a href="#listen" class="button">Escuchar los demos <span aria-hidden="true">↓</span></a>
  </div>
- <figure class="art"><div class="card"><div class="card-top mono"><span>El orden</span><span>23 min</span></div><div class="big">09</div><ol id="setlist"></ol></div><figcaption class="mono"><span>Hoy Se Bebe, Mañana Vemo</span><span>Para Tito Flow</span></figcaption></figure>
+ <figure class="art"><div class="card"><div class="card-top mono"><span>El orden · demos</span><span>23 min</span></div><div class="big">09</div><ol id="setlist"></ol></div><figcaption class="mono"><span>Hoy Se Bebe, Mañana Vemo</span><span>Para Tito Flow</span></figcaption></figure>
 </section>
 
 <style>
@@ -99,8 +102,8 @@ h1,h2,p,figure{margin:0}.wrap{position:relative;z-index:1;width:min(1260px,92vw)
 @media(max-width:720px){.listen-head{align-items:center}.all{padding:8px;font-size:9px}.track{grid-template-columns:23px 1fr 32px 32px;gap:7px;padding:9px 3px}.track-time{display:none}.track-icon,.dl{width:30px;height:30px}}
 </style>
 <section class="listen" id="listen" aria-labelledby="listen-heading">
- <div class="listen-head"><h2 id="listen-heading">Las canciones</h2><a class="all mono" href="VENNO-Tito-Flow-demos.zip" download="VENNO x Tito Flow - demos.zip" target="_blank" rel="noopener">Descargar todo ↓</a></div>
- <p class="status">Son demos: estamos terminando producción y grabación, y <strong>Eddie Ortega va a mezclar y masterizar el álbum.</strong> Ha hecho mezclas inmersivas en <i>X 100PRE</i> y <i>EL ÚLTIMO TOUR DEL MUNDO</i> de Bad Bunny, y ha trabajado con Drake, J Balvin, Nicky Jam, Manuel Turizo, Anuel AA, Eladio Carrión y Dei V.</p>
+ <div class="listen-head"><h2 id="listen-heading">Los demos</h2><a class="all mono" href="VENNO-Tito-Flow-demos.zip" download="VENNO x Tito Flow - demos.zip" target="_blank" rel="noopener">Descargar todo ↓</a></div>
+ <p class="status"><strong>Son demos, no la versión final.</strong> Estamos terminando producción y grabación, y <strong>Eddie Ortega va a mezclar y masterizar el álbum.</strong> Ha hecho mezclas inmersivas en <i>X 100PRE</i> y <i>EL ÚLTIMO TOUR DEL MUNDO</i> de Bad Bunny, y ha trabajado con Drake, J Balvin, Nicky Jam, Manuel Turizo, Anuel AA, Eladio Carrión y Dei V.</p>
  <div class="track-list" id="list"></div>
  <p class="reply">Si alguna te pega, dime cuál y te mando todo lo que necesites.<span class="mono">— Roberto</span></p>
 <style>
@@ -200,14 +203,14 @@ h1,h2,p,figure{margin:0}.wrap{position:relative;z-index:1;width:min(1260px,92vw)
 <audio id="au" preload="auto" playsinline></audio>
 <script>
 {
-const T=[["lmk","01-lmk.mp3",137],["zero sentimientos","02-zero-sentimientos.mp3",145],["ahora le da","03-ahora-le-da.mp3",125],["saküra","04-sakura.mp3",170],["ibiza","05-ibiza.mp3",179],["dreamland","06-dreamland.mp3",145],["lo que pase","07-lo-que-pase.mp3",167],["borracho","08-borracho.mp3",145],["tarde","09-tarde.mp3",179]];
+const T=[["lmk","01-lmk.mp3",137],["ahora le da","02-ahora-le-da.mp3",125],["zero sentimientos","03-zero-sentimientos.mp3",145],["saküra","04-sakura.mp3",170],["ibiza","05-ibiza.mp3",179],["dreamland","06-dreamland.mp3",145],["lo que pase","07-lo-que-pase.mp3",167],["borracho","08-borracho.mp3",145],["tarde","09-tarde.mp3",179]];
 document.getElementById("setlist").innerHTML=T.map((t,i)=>`<li><span>${String(i+1).padStart(2,"0")}</span>${t[0]}</li>`).join("");
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 const PLAY='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>';
 const DL='<svg viewBox="0 0 16 16"><path d="M8 1.5v9M4 6.5l4 4 4-4M2 14h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const $=id=>document.getElementById(id);
 const list=$("list"),au=$("au"),dock=$("dock"),dT=$("dT"),dPP=$("dPP"),dBar=$("dBar"),dTime=$("dTime");
-list.innerHTML=T.map((t,i)=>`<div class="track" role="button" tabindex="0" data-i="${i}"><span class="track-num">${String(i+1).padStart(2,"0")}</span><span><span class="track-title">${t[0]}</span><span class="pg"><b></b></span></span><span class="track-time">${fmt(t[2])}</span><span class="track-icon" aria-hidden="true">${PLAY}</span><a class="dl" href="${t[1]}" download="VENNO - ${t[0]} (demo).mp3" target="_blank" rel="noopener" aria-label="Descargar ${t[0]}" title="Descargar">${DL}</a></div>`).join("");
+list.innerHTML=T.map((t,i)=>`<div class="track" role="button" tabindex="0" data-i="${i}"><span class="track-num">${String(i+1).padStart(2,"0")}</span><span><span class="track-title">${t[0]}<span class="chip">demo</span></span><span class="pg"><b></b></span></span><span class="track-time">${fmt(t[2])}</span><span class="track-icon" aria-hidden="true">${PLAY}</span><a class="dl" href="${t[1]}" download="VENNO - ${t[0]} (demo).mp3" target="_blank" rel="noopener" aria-label="Descargar ${t[0]}" title="Descargar">${DL}</a></div>`).join("");
 list.addEventListener("click",e=>{if(e.target.closest(".dl"))e.stopPropagation()},true);
 const rows=[...list.children].map(r=>({r,ic:r.querySelector(".track-icon"),bar:r.querySelector(".pg b"),t:r.querySelector(".track-time")}));
 let cur=-1,shown=-2,retry=0;
@@ -220,7 +223,7 @@ const ui=()=>{const pl=cur>=0&&!au.paused,key=cur*2+(pl?1:0);if(key===shown)retu
 /* Lock screen / car / Bluetooth */
 const ms="mediaSession" in navigator?navigator.mediaSession:null;
 const art=f=>new URL(f,location.href).href;
-const meta=i=>{if(!ms)return;try{ms.metadata=new MediaMetadata({title:T[i][0],artist:"VENNO",album:"Hoy Se Bebe, Mañana Vemo",artwork:[{src:art("cover-512.jpg"),sizes:"512x512",type:"image/jpeg"}]})}catch(e){}};
+const meta=i=>{if(!ms)return;try{ms.metadata=new MediaMetadata({title:T[i][0]+" (demo)",artist:"VENNO",album:"Hoy Se Bebe, Mañana Vemo · demos",artwork:[{src:art("cover-512.jpg"),sizes:"512x512",type:"image/jpeg"}]})}catch(e){}};
 const pos=()=>{if(!ms||!ms.setPositionState)return;const d=au.duration;if(!isFinite(d)||d<=0)return;try{ms.setPositionState({duration:d,position:Math.min(Math.max(au.currentTime,0),d),playbackRate:au.playbackRate||1})}catch(e){}};
 const play=()=>{const p=au.play();if(p&&p.catch)p.catch(()=>{})};
 
