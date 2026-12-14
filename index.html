@@ -203,7 +203,7 @@ h1,h2,p,figure{margin:0}.wrap{position:relative;z-index:1;width:min(1260px,92vw)
 <audio id="au" preload="auto" playsinline></audio>
 <script>
 {
-const T=[["lmk","01-lmk.mp3?v=3",137],["zero sentimientos","03-zero-sentimientos.mp3",145],["ahora le da","02-ahora-le-da.mp3",125],["de ti a mi interlude","de-ti-a-mi-interlude.mp3",120],["saküra","04-sakura.mp3",170],["ibiza","05-ibiza.mp3",179],["dreamland","06-dreamland.mp3",145],["lo que pase","07-lo-que-pase.mp3",167],["borracho","08-borracho.mp3",145],["tarde","09-tarde.mp3",179]];
+const T=[["lmk","01-lmk.mp3?v=3",137],["zero sentimientos","03-zero-sentimientos.mp3",145],["ahora le da","02-ahora-le-da.mp3",125],["tarde","09-tarde.mp3",179],["de ti a mi interlude","de-ti-a-mi-interlude.mp3",120],["saküra","04-sakura.mp3",170],["ibiza","05-ibiza.mp3",179],["dreamland","06-dreamland.mp3",145],["lo que pase","07-lo-que-pase.mp3",167],["borracho","08-borracho.mp3",145]];
 document.getElementById("setlist").innerHTML=T.map((t,i)=>`<li><span>${String(i+1).padStart(2,"0")}</span>${t[0]}</li>`).join("");
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 const PLAY='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>';
