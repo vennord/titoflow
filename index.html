@@ -70,7 +70,7 @@ h1,h2,p,figure{margin:0}.wrap{position:relative;z-index:1;width:min(1260px,92vw)
  <div>
   <p class="mono tag">VENNO × Tito Flow</p>
   <h1 id="artist">Tito Flow</h1>
-  <p class="note">Tito, te armé esta página para que escuches lo que viene. Son nueve canciones del álbum que estoy terminando: ritmos arriba, letras más oscuras. Si tuviera que describirlo en una palabra, sería contraste. Empieza de día en Casa de Campo y termina de noche en Boca Chica.</p>
+  <p class="note">Tito, te armé esta página para que escuches lo que viene. Son diez canciones del álbum que estoy terminando: ritmos arriba, letras más oscuras. Si tuviera que describirlo en una palabra, sería contraste. Empieza de día en Casa de Campo y termina de noche en Boca Chica.</p>
   <p class="concept">Las puse en el orden en que quiero que las escuches. Dale play a la primera y corre sola hasta el final, también desde el carro.</p>
   <p class="demo-note"><b>Son demos.</b> Todavía les faltan los toques finales: mezcla, master y detalles de producción. Lo que vas a escuchar es la idea y la dirección, no la versión final.</p>
   <a href="#listen" class="button">Escuchar los demos <span aria-hidden="true">↓</span></a>
@@ -203,7 +203,7 @@ h1,h2,p,figure{margin:0}.wrap{position:relative;z-index:1;width:min(1260px,92vw)
 <audio id="au" preload="auto" playsinline></audio>
 <script>
 {
-const T=[["lmk","01-lmk.mp3",137],["ahora le da","02-ahora-le-da.mp3",125],["zero sentimientos","03-zero-sentimientos.mp3",145],["saküra","04-sakura.mp3",170],["ibiza","05-ibiza.mp3",179],["dreamland","06-dreamland.mp3",145],["lo que pase","07-lo-que-pase.mp3",167],["borracho","08-borracho.mp3",145],["tarde","09-tarde.mp3",179]];
+const T=[["lmk","01-lmk.mp3",137],["ahora le da","02-ahora-le-da.mp3",125],["zero sentimientos","03-zero-sentimientos.mp3",145],["de ti a mi interlude","de-ti-a-mi-interlude.mp3",120],["saküra","04-sakura.mp3",170],["ibiza","05-ibiza.mp3",179],["dreamland","06-dreamland.mp3",145],["lo que pase","07-lo-que-pase.mp3",167],["borracho","08-borracho.mp3",145],["tarde","09-tarde.mp3",179]];
 document.getElementById("setlist").innerHTML=T.map((t,i)=>`<li><span>${String(i+1).padStart(2,"0")}</span>${t[0]}</li>`).join("");
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 const PLAY='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>';
